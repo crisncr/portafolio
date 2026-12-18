@@ -218,6 +218,10 @@ onUnmounted(() => {
   padding: var(--space-outer);
   padding-top: 120px;
 
+  @media (max-width: 839px) and (orientation: portrait) {
+    padding-bottom: calc(var(--height-header) + var(--space-xl));
+  }
+
   @media (orientation: landscape) and (max-height: 600px) {
     padding-top: var(--space-xl);
   }
@@ -266,6 +270,10 @@ onUnmounted(() => {
     overflow-wrap: normal;
     word-break: normal;
 
+    @media (max-width: 839px) and (orientation: portrait) {
+      margin-top: 42vh;
+    }
+
     @include mixins.mq("sm") {
       font-size: var(--font-size-title-lg);
     }
@@ -276,7 +284,6 @@ onUnmounted(() => {
     flex-direction: column;
     gap: var(--space-md);
     margin: var(--space-md) 0;
-    margin-top: 55vh; // Mueve el formulario abajo del avatar en móviles
 
     @media (orientation: landscape) and (max-height: 600px) {
       margin-top: var(--space-md);

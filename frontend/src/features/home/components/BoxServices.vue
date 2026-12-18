@@ -155,7 +155,7 @@ const services = computed(() => {
   --line-length: min(48px, calc(var(--svw) * 5));
 
   position: absolute;
-  bottom: var(--count-height);
+  bottom: calc(var(--height-header) + var(--space-md) + var(--count-height) + 8px);
   width: calc(100% - var(--space-outer) * 2);
   left: var(--space-outer);
 

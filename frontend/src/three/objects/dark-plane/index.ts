@@ -103,7 +103,8 @@ const tick = () => {
   uniforms.uRectSize.value.set(sizeValue * aspectRatio, 0.5);
   uniforms.uRectCenter.value.set(
     0.5 + (isLandscape ? 0.2 : 0) * progress.in,
-    0.5 + progress.in * (isLandscape ? 1.1 : 1.02),
+    // En vertical la ventana de la oficina sale antes, para que no quede un recorte pegado arriba.
+    0.5 + progress.in * (isLandscape ? 1.1 : 2.05),
   );
   uniforms.uAngle.value = (isLandscape ? 0.075 : 0) * progress.in;
 };

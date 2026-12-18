@@ -103,7 +103,7 @@ watchEffect((onInvalidate) => {
   &-progress-count {
     will-change: transform, opacity;
     position: absolute;
-    bottom: 0;
+    bottom: calc(var(--height-header) + var(--space-md));
     left: var(--space-outer);
     width: calc(100% - var(--space-outer) * 2);
   }
