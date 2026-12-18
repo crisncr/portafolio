@@ -200,7 +200,7 @@ onUnmounted(() => {
           <h3 class="contact-card-title">Documentos</h3>
           <div class="contact-links">
             <a href="/CristopherCuevas_CV.pdf" target="_blank" class="contact-btn" data-cursor="arrow-external">Ver CV</a>
-            <a href="/Título .pdf" target="_blank" class="contact-btn" data-cursor="arrow-external">Título</a>
+            <a href="/titulo.pdf" target="_blank" class="contact-btn" data-cursor="arrow-external">Título</a>
           </div>
         </div>
       </div>
@@ -245,12 +245,16 @@ onUnmounted(() => {
 
     @include mixins.mq("md") {
       gap: var(--space-xl);
-      grid-column: 1 / 6;
+      grid-column: 1 / 13;
+      width: 580px;
+      max-width: 100%;
+      justify-self: start;
       padding-top: var(--space-lg);
     }
 
     @include mixins.mq("lg") {
-      grid-column: 2 / 6;
+      // Misma columna que el título "Proyectos" (grid-column: 3 / 8).
+      grid-column: 3 / 13;
     }
   }
 
@@ -259,12 +263,11 @@ onUnmounted(() => {
     letter-spacing: 0.02em;
     font-size: var(--font-size-title-md);
 
+    overflow-wrap: normal;
+    word-break: normal;
+
     @include mixins.mq("sm") {
       font-size: var(--font-size-title-lg);
-    }
-
-    @include mixins.mq("xl") {
-      font-size: var(--font-size-title-xl);
     }
   }
 
@@ -280,19 +283,26 @@ onUnmounted(() => {
     }
 
     @include mixins.mq("sm") {
-      flex-direction: row;
       gap: var(--space-lg);
       margin-top: var(--space-md);
+    }
+
+    @include mixins.mq("md") {
+      flex-direction: row;
+      align-items: flex-start;
+      gap: var(--space-md);
 
       > .contact-card {
-        flex: 1; // Mismo tamaño lado a lado
+        flex: 1;
+        min-width: 0;
+        height: auto;
       }
     }
   }
 
   &-card {
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: var(--color-beige-600);
+    border: 1px solid var(--color-beige-700);
     border-radius: var(--radius-md);
     padding: var(--space-md);
     display: flex;
@@ -317,13 +327,19 @@ onUnmounted(() => {
     display: flex;
     flex-direction: column;
     gap: var(--space-sm);
+    min-width: 0;
+  }
+
+  #turnstile-widget {
+    max-width: 100%;
+    overflow: hidden;
   }
 
   &-input {
     width: 100%;
     padding: 12px 16px;
-    background: rgba(0, 0, 0, 0.02);
-    border: 2px solid rgba(0, 0, 0, 0.15);
+    background: var(--color-beige-600);
+    border: 2px solid var(--color-beige-700);
     border-radius: 8px;
     color: var(--color-text-400);
     font-family: inherit;
@@ -332,8 +348,8 @@ onUnmounted(() => {
 
     &:focus {
       outline: none;
-      border-color: var(--color-cyan-400);
-      background: transparent;
+      border-color: var(--color-beige-700);
+      background: var(--color-beige-600);
     }
     
     &::placeholder {
@@ -375,7 +391,9 @@ onUnmounted(() => {
   }
 
   &-btn {
-    display: inline-block;
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
     padding: 12px 16px;
     background: var(--color-cyan-400);
     color: var(--color-background);

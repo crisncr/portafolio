@@ -69,9 +69,12 @@ const calculateContactTransform = () => {
   
   const focus = contactFocus[breakpoint].clone();
   if (isLandscape && !isMd) {
-    // Solo rotamos la cámara hacia la izquierda para que el personaje 
+    // Solo rotamos la cámara hacia la izquierda para que el personaje
     // aparezca a la derecha, pero lo seguimos viendo de frente
     focus.x = -3.5;
+  } else if (isLandscape && isMd) {
+    // El personaje queda a la derecha del formulario, con las cajas todavía dentro de la pantalla.
+    focus.x = -1.7;
   }
   instance.lookAt(focus);
 };

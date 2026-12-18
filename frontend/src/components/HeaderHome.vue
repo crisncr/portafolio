@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import HeaderLink from "./HeaderLink.vue";
-import { onMounted, ref } from "vue";
+import { nextTick, onMounted, ref } from "vue";
 import { t } from "../i18n/utils/translate";
 import { lenis } from "../composables/useScroll";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -23,26 +23,33 @@ const ariaLabels = {
 
 const isMounted = ref(false);
 
-const barStyle = ref({ transform: "" });
-const ITEM_WIDTH = ref(128);
+const barStyle = ref({ transform: "", width: "0px" });
+const linkEls = ref<(HTMLElement | null)[]>([]);
+
+const setLinkRef = (el: unknown, index: number) => {
+  const node = (el as { $el?: HTMLElement } | null)?.$el ?? (el as HTMLElement | null);
+  linkEls.value[index] = node instanceof HTMLElement ? node : null;
+};
 
 const { isDarkTheme, hasScrolledIntoView } = useHeaderTheme();
 
 const updateBarPosition = () => {
   const index = sections.indexOf(activeLink.value as ActiveLink);
-  const left = index * ITEM_WIDTH.value;
+  const el = linkEls.value[index];
+  if (!el || index < 0) return;
   barStyle.value = {
-    transform: `translateX(${left}px)`,
+    width: `${el.offsetWidth}px`,
+    transform: `translateX(${Math.max(0, el.offsetLeft - 3)}px)`,
   };
 };
 
 onMounted(() => {
   const updateWidth = () => {
-    ITEM_WIDTH.value = window.innerWidth < 1024 ? 96 : 128;
     updateBarPosition();
   };
-  updateWidth();
+  nextTick(updateWidth);
   window.addEventListener("resize", updateWidth);
+  document.fonts?.ready.then(updateBarPosition);
 
   sections.forEach((section) => {
     ScrollTrigger.create({
@@ -79,8 +86,9 @@ onMounted(() => {
         :style="barStyle"
       ></div>
       <HeaderLink
-        v-for="section in sections"
+        v-for="(section, index) in sections"
         :key="section"
+        :ref="(el: unknown) => setLinkRef(el, index)"
         :is-active="activeLink === section"
         :class="[
           'header-home-link',
@@ -155,7 +163,7 @@ onMounted(() => {
     top: 3px;
     left: 3px;
     height: calc(100% - 6px);
-    width: 96px;
+    width: 0;
     background: var(--color-orange-400);
     border-radius: 100px;
     transition:
@@ -164,10 +172,6 @@ onMounted(() => {
       background-color 0.1s ease-in-out;
     z-index: 1;
     opacity: 0;
-
-    @include mixins.mq("lg") {
-      width: 128px;
-    }
 
     &-dark {
       background-color: var(--color-cyan-500);
@@ -187,12 +191,13 @@ onMounted(() => {
     background: none;
     transition: color 0.1s ease-in-out;
     font-size: var(--font-size-sm);
-    width: 96px;
+    width: auto;
+    padding: 0 14px;
     white-space: nowrap;
     text-transform: uppercase;
 
     @include mixins.mq("lg") {
-      width: 128px;
+      padding: 0 22px;
       font-size: var(--font-size-md);
     }
 

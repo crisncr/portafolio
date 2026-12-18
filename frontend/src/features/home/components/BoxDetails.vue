@@ -102,7 +102,7 @@ const handleTimelineCreated = (timeline: gsap.core.Timeline, delay: number) => {
   <ProjectedElement :point="point">
     <div ref="wrapperRef" class="box-details">
       <div class="box-details-content">
-        <div class="box-details-title">
+        <div class="box-details-title notranslate" translate="no" lang="es">
           <AppearingText
             text="Cristopher"
             :steps="1"
@@ -221,6 +221,7 @@ const handleTimelineCreated = (timeline: gsap.core.Timeline, delay: number) => {
   }
 
   &-title {
+    font-family: "Urbanist", "Segoe UI", sans-serif;
     font-size: var(--font-size-title-xxs);
     font-weight: 700;
 

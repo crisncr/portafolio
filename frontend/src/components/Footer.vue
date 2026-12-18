@@ -55,7 +55,7 @@ const showAttribution = import.meta.env.VITE_SHOW_ATTRIBUTION !== "false";
               external
               data-cursor="circle-white"
               data-hoversound="hover"
-              >Cristopher Cuevas</Link
+              ><span class="notranslate" translate="no" lang="es">Cristopher Cuevas</span></Link
             >
           </Clickable>
         </div>
@@ -74,7 +74,7 @@ const showAttribution = import.meta.env.VITE_SHOW_ATTRIBUTION !== "false";
             >
           </Clickable>
         </div>
-        <p>© {{ new Date().getFullYear() }} Cristopher Cuevas</p>
+        <p>© {{ new Date().getFullYear() }} <span class="notranslate" translate="no" lang="es">Cristopher Cuevas</span></p>
       </div>
     </div>
   </footer>
