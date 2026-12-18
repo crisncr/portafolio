@@ -109,9 +109,16 @@ const tick = () => {
   uniforms.uAngle.value = (isLandscape ? 0.075 : 0) * progress.in;
 };
 
+// En vertical la ventana de la oficina sube recta: cuando su borde inferior pasa el borde
+// superior de la pantalla ya no se ve nada de la oficina y no hace falta seguir dibujándola.
+const isRoomWindowOffscreen = () => {
+  if (sizes.isLandscape || !mesh?.visible) return false;
+  return uniforms.uRectCenter.value.y - uniforms.uRectSize.value.y > 1.02;
+};
+
 const destroy = () => {
   gsap.ticker.remove(tick);
   sizes.off("resize", handleResize);
 };
 
-export const darkPlane = { init, destroy };
+export const darkPlane = { init, destroy, isRoomWindowOffscreen };

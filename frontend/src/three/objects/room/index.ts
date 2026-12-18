@@ -10,6 +10,7 @@ import { mouse } from "./mouse";
 import { messagePopup } from "./message-popup";
 import { penguin } from "./penguin";
 import { music } from "./music";
+import { darkPlane } from "../dark-plane";
 
 import type { Object3D } from "three";
 
@@ -86,7 +87,7 @@ const initObjects = () => {
 };
 
 const tick = () => {
-  group.visible = sceneWeights.hero > 0.001;
+  group.visible = sceneWeights.hero > 0.001 && !darkPlane.isRoomWindowOffscreen();
 
   if (objects?.chair) {
     objects.chair.rotation.copy(chairScrollRotation);

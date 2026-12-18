@@ -1,4 +1,4 @@
-import { WebGLRenderer, Vector3 } from "three";
+import { WebGLRenderer, Vector3, Vector4 } from "three";
 import gsap from "gsap";
 import { scene } from "./scene";
 import { renderTarget } from "./renderTarget";
@@ -15,6 +15,7 @@ let visible = true;
 let isActive = false;
 
 const emptyVector = new Vector3();
+const savedScissor = new Vector4();
 
 const init = (_canvas: HTMLCanvasElement | null) => {
   if (instance) return;
@@ -39,6 +40,10 @@ const resize = () => {
   if (!instance) return;
   instance.setSize(threeSizes.width, threeSizes.height, false);
   instance.setPixelRatio(threeSizes.pixelRatio);
+
+  // Al cambiar de tamaño, el fondo azul pierde su textura. Se vuelve a crear aquí y no en el
+  // primer cuadro de la transición, que es justo cuando se nota el tirón.
+  if (threeSizes.width > 0 && threeSizes.height > 0) renderTarget.render();
 };
 
 const tick = () => {
@@ -95,6 +100,21 @@ const compileScene = async (camera: Camera, sceneToCompile: Scene) => {
     });
 
     instance.compile(sceneToCompile, camera);
+
+    // Dibujo real con todo visible: deja texturas, geometrías y shaders ya cargados en la GPU,
+    // para que no se suban a mitad del scroll (en el celular eso congela la transición).
+    // Cada escena se dibuja en su destino real, porque los shaders cambian según el destino.
+    if (sceneToCompile === renderTarget.scene) {
+      renderTarget.render();
+    } else {
+      // Recortado a un píxel: el canvas no llega a mostrar este cuadro.
+      instance.getScissor(savedScissor);
+      instance.setScissor(0, 0, 1, 1);
+      instance.setScissorTest(true);
+      instance.render(sceneToCompile, camera);
+      instance.setScissorTest(false);
+      instance.setScissor(savedScissor);
+    }
 
     invisibleObjects.forEach((child) => (child.visible = false));
     instancedWithOriginalCullState.forEach(([child, originalState]) => {
