@@ -4,6 +4,7 @@ import { createMatchMedia } from "../utils/matchMedia";
 import { room } from "../../three/objects/room";
 import { lab } from "../../three/objects/lab";
 import gsap from "gsap";
+import { isIOS } from "../../utils/observer";
 
 let inMM: gsap.MatchMedia | null = null;
 let outTl: gsap.core.Timeline | null = null;
@@ -12,6 +13,12 @@ let sectionsMm: gsap.MatchMedia | null = null;
 let scenesMm: gsap.MatchMedia | null = null;
 
 export const aboutProgress = { value: 0 };
+
+// Safari en iPhone entrega la posición del scroll a saltos (cada ~100 ms) mientras su barra de
+// direcciones se esconde o aparece: https://bugs.webkit.org/show_bug.cgi?id=331655
+// Con el scrub directo la escena 3D se queda pegada y después salta. Suavizado, avanza de corrido
+// hasta la posición nueva. En el resto de los equipos el scroll llega cuadro a cuadro y no cambia.
+const getScrub = () => (isIOS() ? 0.35 : true);
 
 const setup = ({
   about,
@@ -56,7 +63,7 @@ const setupProgressAnimation = (about: HTMLElement) => {
         trigger: about,
         start: isLandscape ? "top bottom" : "top 75%",
         end: "bottom bottom",
-        scrub: true,
+        scrub: getScrub(),
       },
     });
     const completed = { value: false };
@@ -74,7 +81,7 @@ const setupInAnimation = (about: HTMLElement) => {
         trigger: about,
         start: isMobile ? "top bottom" : "-=200px bottom",
         end: "top top",
-        scrub: true,
+        scrub: getScrub(),
       },
     });
 
@@ -143,7 +150,7 @@ const setupOutAnimation = (about: HTMLElement) => {
       trigger: about,
       start: "bottom bottom",
       end: "bottom top",
-      scrub: true,
+      scrub: getScrub(),
     },
   });
 
@@ -159,7 +166,7 @@ const setupScenesAnimation = (about: HTMLElement) => {
         trigger: about,
         start: "top top",
         end: "bottom bottom",
-        scrub: true,
+        scrub: getScrub(),
       },
     });
 
@@ -204,7 +211,7 @@ const setupSectionsAnimation = ({
         trigger: about,
         start: isLandscape ? "top 35%" : "top 25%",
         end: "bottom bottom",
-        scrub: true,
+        scrub: getScrub(),
       },
     });
 

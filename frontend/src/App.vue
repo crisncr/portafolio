@@ -52,6 +52,9 @@ const { isTouch } = useAgent();
   </div>
 
   <Cursor v-if="!isTouch" />
+
+  <!-- Evita que Safari en iPhone frene la posición del scroll (ver .scroll-unthrottle en index.scss) -->
+  <div class="scroll-unthrottle" aria-hidden="true"></div>
 </template>
 
 <style lang="scss">

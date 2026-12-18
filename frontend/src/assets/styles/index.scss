@@ -41,6 +41,39 @@ html {
   height: calc(var(--svh) * 100);
 }
 
+// Safari en iPhone solo informa la posición del scroll cada ~100 ms mientras su barra de direcciones
+// se esconde o aparece, y todo lo que depende del scroll (la escena 3D) avanza a saltos:
+// https://bugs.webkit.org/show_bug.cgi?id=331655
+// WebKit no aplica ese freno si la página tiene una animación ligada al scroll que no pueda
+// resolver en la GPU. Este elemento invisible de 1 px existe solo para eso.
+.scroll-unthrottle {
+  display: none;
+}
+
+@supports (-webkit-touch-callout: none) and (animation-timeline: scroll()) {
+  @keyframes scroll-unthrottle {
+    from {
+      background-color: rgb(0 0 0 / 0);
+    }
+    to {
+      background-color: rgb(0 0 1 / 0);
+    }
+  }
+
+  .scroll-unthrottle {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 1px;
+    height: 1px;
+    pointer-events: none;
+    animation: scroll-unthrottle 1ms linear both;
+    animation-duration: auto;
+    animation-timeline: scroll(root block);
+  }
+}
+
 ::selection {
   background: #2d2a24;
   color: rgb(255, 255, 255);
